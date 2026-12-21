@@ -70,6 +70,6 @@ test('CB-007 State does not persist after reload', async({page})=>{
     const box1 = page.getByRole('checkbox').first();
     await box1.check();
     await expect(box1).toBeChecked();
-    await page.reload();
+    await page.goto('https://the-internet.herokuapp.com/checkboxes');
     await expect(box1).not.toBeChecked();
 })

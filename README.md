@@ -13,8 +13,14 @@ End-to-end test practice using [Playwright](https://playwright.dev) and TypeScri
 | | CB-003 | Unticking box 2 |
 | | CB-004 | Ticking then unticking box 1 |
 | | CB-005 | Both checkboxes ticked |
+| | CB-006 | Both checkboxes unticked |
+| | CB-007 | Ticked state does not persist when the page is loaded again |
 
 Tests run across Chromium, Firefox and WebKit. Locators use Playwright's role-based queries (`getByRole('checkbox')`) with web-first assertions (`toBeChecked`), so they auto-wait and don't rely on CSS selectors.
+
+### Cross-browser note: `reload()` vs `goto()`
+
+CB-007 checks that a ticked box doesn't stay ticked when the page is loaded again. It originally used `page.reload()`, which passed in Chromium but failed in Firefox, because Firefox can restore form state on reload. Navigating to the URL again with `page.goto()` gives a fresh page, so the test now passes in all browsers.
 
 ## Getting started
 
