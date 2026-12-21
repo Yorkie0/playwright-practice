@@ -52,3 +52,24 @@ test('CB-005 Both Checkboxes ticked', async({page})=>{
     await box2.check();
     await expect(box2).toBeChecked();
 })
+
+test('CB-006 Both Checkboxes Unticked', async({page})=>{
+    await page.goto('https://the-internet.herokuapp.com/checkboxes');
+    //Checking if Box 1 is unchecked
+    const box1 = page.getByRole('checkbox').first();
+    await box1.uncheck();
+    await expect(box1).not.toBeChecked();
+    const box2 = page.getByRole('checkbox').nth(1);
+    await box2.uncheck();
+    await expect(box2).not.toBeChecked();
+})
+
+test('CB-007 State does not persist after reload', async({page})=>{
+    await page.goto('https://the-internet.herokuapp.com/checkboxes');
+    //Check if the state does not persist when the user reloads the page
+    const box1 = page.getByRole('checkbox').first();
+    await box1.check();
+    await expect(box1).toBeChecked();
+    await page.reload();
+    await expect(box1).not.toBeChecked();
+})
