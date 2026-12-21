@@ -2,7 +2,7 @@
 
 [![Playwright Tests](https://github.com/Yorkie0/playwright-practice/actions/workflows/playwright.yml/badge.svg)](https://github.com/Yorkie0/playwright-practice/actions/workflows/playwright.yml)
 
-End-to-end test practice using [Playwright](https://playwright.dev) and TypeScript, written against [The Internet](https://the-internet.herokuapp.com), a public site built for practising test automation.
+End-to-end test practice using [Playwright](https://playwright.dev) and TypeScript, written against [The Internet](https://the-internet.herokuapp.com), a public site built for practising test automation. The tests are all hand written, only using Claude as a Study Buddy to help come up with appropriate Test Case Names and to figure out where to look in the playwright docs for writing certain tests.  I learnt how to use the getByRole and toBeChecked functions in playwright to check checkbox behavior. Claude was also used to create this repo and to format the readme.md page. 
 
 ## Tests
 
