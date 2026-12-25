@@ -1,0 +1,88 @@
+import {test, expect} from '@playwright/test';
+
+test('The Home Page Shows "The Home of Le Mans Ultimate online Racing', async ({page}) => {
+    await page.goto('https://racecontrol.gg/');
+    const tagline = page.getByText('The home of Le Mans Ultimate online racing');
+
+    await expect(tagline).toHaveCSS('font-family', /heebo/i);
+
+})
+
+test('Sign in Prompt Shows', async ({page}) => {
+    await page.goto('https://racecontrol.gg/schedule');
+
+    const heading = page.getByRole('heading', {name: 'Not Logged In'});
+
+    await expect(heading).toBeVisible();
+})
+
+test('Find a Race Goes to Schedule', async ({ page}) => {
+    await page.goto('https://racecontrol.gg/');
+    
+    await page.getByRole('link', { name: 'Find a Race'}).click();
+
+    await expect(page).toHaveURL(/schedule/);
+})
+
+test('Reject All button on Cookies banner closes Cookies Pop Up', async ({page}) => {
+    await page.goto('https://racecontrol.gg/');
+
+    const heading = page.getByRole('heading', {name: 'We Use Cookies'}); 
+
+    await expect(heading).toBeVisible();
+
+    await page.getByRole('button', {name: 'Reject All'}).click(); 
+
+    await expect(heading).toBeHidden();
+})
+
+
+test('Accept All button on Cookies banner closes Cookies Pop Up', async ({page}) => {
+    await page.goto('https://racecontrol.gg/', { waitUntil: 'domcontentloaded' });
+
+    const heading = page.getByRole('heading', {name: 'We Use Cookies'}); 
+
+    await expect(heading).toBeVisible();
+
+    await page.getByRole('button', {name: 'Accept All'}).click(); 
+
+    await expect(heading).toBeHidden();
+})
+
+test('Clicking Privacy Policy link in the Footer takes the user to the Privacy Policy Page', async ({page}) => {
+    await page.goto('https://racecontrol.gg/');
+
+    await page.getByRole('link', {name: 'Privacy Policy'}).click();
+    
+    await expect(page).toHaveURL(/privacy-policy/);
+})
+
+test('Clicking Terms link in the Footer takes the user to the Terms and Conditions Page', async ({page}) => {
+    await page.goto('https://racecontrol.gg/');
+
+    await page.getByRole('link', {name: 'Terms'}).click();
+    
+    await expect(page).toHaveURL(/terms-and-conditions/);
+})
+
+test.describe('News links on desktop', () => {
+    test.use({ viewport: { width: 1440, height: 900 } });
+
+    test('Header News Link Opens the News Page', async ({page}) => {
+        await page.goto('https://racecontrol.gg');
+
+        await page.getByRole('navigation', {name: 'Main Navigation'})
+            .getByRole('link', {name: 'News'})
+            .click();
+
+        await expect(page).toHaveURL(/news/);
+    })
+
+    test('Footer News Link Opens News Page', async ({page}) => {
+        await page.goto('https://racecontrol.gg');
+
+        await page.getByRole('link', {name: 'News'}).nth(1).click();
+
+        await expect(page).toHaveURL(/news/);
+    })
+});
