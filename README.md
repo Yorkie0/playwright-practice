@@ -2,7 +2,7 @@
 
 [![Playwright Tests](https://github.com/Yorkie0/playwright-practice/actions/workflows/playwright.yml/badge.svg)](https://github.com/Yorkie0/playwright-practice/actions/workflows/playwright.yml)
 
-End-to-end test practice using [Playwright](https://playwright.dev) and TypeScript, written against [The Internet](https://the-internet.herokuapp.com), a public site built for practising test automation. The tests are all hand written, only using Claude as a Study Buddy to help come up with appropriate Test Case Names and to figure out where to look in the playwright docs for writing certain tests.  I learnt how to use the getByRole and toBeChecked functions in playwright to check checkbox behavior. Claude was also used to create this repo and to format the readme.md page. 
+End-to-end test practice using [Playwright](https://playwright.dev) and TypeScript, written against [The Internet](https://the-internet.herokuapp.com), a public site built for practising test automation, and [RaceControl](https://racecontrol.gg). The checkbox tests are all hand written, only using Claude as a Study Buddy to help come up with appropriate Test Case Names and to figure out where to look in the playwright docs for writing certain tests.  I learnt how to use the getByRole and toBeChecked functions in playwright to check checkbox behavior. For the RaceControl tests I typed them up with Claude walking me through, including example code where I got stuck. Claude was also used to create this repo and to format the readme.md page.
 
 ## Tests
 
@@ -16,11 +16,37 @@ End-to-end test practice using [Playwright](https://playwright.dev) and TypeScri
 | | CB-006 | Both checkboxes unticked |
 | | CB-007 | Ticked state does not persist when the page is loaded again |
 
+All the RaceControl tests run signed out.
+
+| Spec | Scenario |
+| --- | --- |
+| `racecontrol.gg.spec.ts` | Home page tagline uses the Heebo font |
+| | Schedule page shows a "Not logged in" prompt |
+| | "Find a Race" opens the schedule |
+| | "Reject all" closes the cookie banner |
+| | "Accept all" closes the cookie banner |
+| | Footer "Privacy Policy" link opens the privacy policy |
+| | Footer "Terms" link opens the terms and conditions |
+| | Header "News" link opens the news page |
+| | Footer "News" link opens the news page |
+
 Tests run across Chromium, Firefox and WebKit. Locators use Playwright's role-based queries (`getByRole('checkbox')`) with web-first assertions (`toBeChecked`), so they auto-wait and don't rely on CSS selectors.
 
 ### Cross-browser note: `reload()` vs `goto()`
 
 CB-007 checks that a ticked box doesn't stay ticked when the page is loaded again. It originally used `page.reload()`, which passed in Chromium but failed in Firefox, because Firefox can restore form state on reload. Navigating to the URL again with `page.goto()` gives a fresh page, so the test now passes in all browsers.
+
+## What I learnt from the RaceControl tests
+
+- **Find things the way a user sees them.** `getByRole` and `getByText` are better than CSS classes, which are styling and can change without the page changing.
+- **Strict mode violations.** There is a "News" link in both the header and the footer, so `getByRole('link', { name: 'News' })` matched two elements. I scoped the header one to the `Main navigation` menu and used `.nth(1)` for the footer one. `.nth(1)` relies on the order of the page, so it is the more fragile of the two.
+- **URL patterns are case-sensitive.** `toHaveURL(/Schedule/)` failed against `/schedule`.
+- **Check before and after.** The cookie tests check the banner is visible before clicking, so that "hidden" afterwards means something.
+- **Finding is not doing.** VS Code warning that `await` has no effect meant I had left off `.click()`.
+- **Timeouts under load.** With lots of browsers loading the live site at once, some runs timed out in `page.goto` before reaching any checks. Running fewer at once helps (`--workers=3`), as does `waitUntil: 'domcontentloaded'`, which stops `goto` waiting for every image to load.
+- **Screen width matters.** The site swaps the header menu for a bottom bar below 1280px. At Playwright's default width of 1280px, WebKit (run locally on Windows) showed the bottom bar, so both "News" tests failed there. I fixed it by giving those two tests a wider window with `test.describe` and `test.use`.
+
+**Still to improve:** the cookie tests only prove the banner closes, not which cookies get set.
 
 ## Getting started
 
@@ -48,13 +74,20 @@ Run a single test by title:
 npx playwright test -g "CB-001"
 ```
 
+Run one file in Chromium only:
+
+```bash
+npx playwright test racecontrol.gg.spec.ts --project=chromium
+```
+
 ## Project structure
 
 ```
 .
 ├── .github/workflows/playwright.yml   # CI: runs tests on push and PRs
 ├── tests/                             # Spec files
-│   └── checkboxes.spec.ts
+│   ├── checkboxes.spec.ts
+│   └── racecontrol.gg.spec.ts
 ├── playwright.config.ts               # Playwright configuration
 └── package.json
 ```
