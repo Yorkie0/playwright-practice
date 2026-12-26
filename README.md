@@ -29,6 +29,8 @@ All the RaceControl tests run signed out.
 | | Footer "Terms" link opens the terms and conditions |
 | | Header "News" link opens the news page |
 | | Footer "News" link opens the news page |
+| | News page still loads after a refresh (**fails, known bug**) |
+| | News page loads when opened from its address (**fails, known bug**) |
 
 Tests run across Chromium, Firefox and WebKit. Locators use Playwright's role-based queries (`getByRole('checkbox')`) with web-first assertions (`toBeChecked`), so they auto-wait and don't rely on CSS selectors.
 
@@ -45,6 +47,12 @@ CB-007 checks that a ticked box doesn't stay ticked when the page is loaded agai
 - **Finding is not doing.** VS Code warning that `await` has no effect meant I had left off `.click()`.
 - **Timeouts under load.** With lots of browsers loading the live site at once, some runs timed out in `page.goto` before reaching any checks. Running fewer at once helps (`--workers=3`), as does `waitUntil: 'domcontentloaded'`, which stops `goto` waiting for every image to load.
 - **Screen width matters.** The site swaps the header menu for a bottom bar below 1280px. At Playwright's default width of 1280px, WebKit (run locally on Windows) showed the bottom bar, so both "News" tests failed there. I fixed it by giving those two tests a wider window with `test.describe` and `test.use`.
+
+### Why the build is red
+
+The News page returns **403 Forbidden** when it is refreshed or opened from its address, although clicking to it inside the site works. The two tests above expect status 200, so they fail in Chromium, Firefox and WebKit until this is fixed. In the GitHub Actions run of 26 December 2026 the result was 48 passed and 6 failed, and all 6 were these two tests.
+
+My other News tests only checked the URL after a click, so they passed despite the bug.
 
 **Still to improve:** the cookie tests only prove the banner closes, not which cookies get set.
 
