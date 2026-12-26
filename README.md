@@ -29,7 +29,7 @@ All the RaceControl tests run signed out.
 | | RC-007 | Footer "Terms" link opens the terms and conditions |
 | | RC-008 | Header "News" link opens the news page |
 | | RC-009 | Footer "News" link opens the news page |
-| | RC-010 | Footer "Tutorials & Guides" link opens the user guides (**fails, expected page not yet confirmed**) |
+| | RC-010 | Footer "Tutorials & Guides" link opens guides (**fails, unconfirmed**) |
 | | RC-011 | News page still loads after a refresh (**fails, known bug**) |
 | | RC-012 | News page loads when opened from its address (**fails, known bug**) |
 
