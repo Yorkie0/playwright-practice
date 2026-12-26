@@ -71,9 +71,7 @@ test.describe('News links on desktop', () => {
     test('RC-008 Header News Link Opens the News Page', async ({page}) => {
         await page.goto('https://racecontrol.gg');
 
-        await page.getByRole('navigation', {name: 'Main Navigation'})
-            .getByRole('link', {name: 'News'})
-            .click();
+        await page.getByRole('navigation', {name: 'Main Navigation'}).getByRole('link', {name: 'News'}).click();
 
         await expect(page).toHaveURL(/news/);
     })
