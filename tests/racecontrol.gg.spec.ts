@@ -99,9 +99,7 @@ test('RC-010 Footer Tutorial and Guides Link navigates to the correct page', asy
 test('RC-011 User Presses F5 and refreshes the news page', async ({page}) =>{
     await page.goto('https://racecontrol.gg');
 
-    await page.getByRole('navigation', {name: 'Main Navigation'})
-            .getByRole('link', {name: 'News'})
-            .click();
+    await page.getByRole('navigation', {name: 'Main Navigation'}).getByRole('link', {name: 'News'}).click();
     
     await expect(page).toHaveTitle('News | RaceControl');
 
