@@ -18,20 +18,20 @@ End-to-end test practice using [Playwright](https://playwright.dev) and TypeScri
 
 All the RaceControl tests run signed out.
 
-| Spec | Scenario |
-| --- | --- |
-| `racecontrol.gg.spec.ts` | Home page tagline uses the Heebo font |
-| | Schedule page shows a "Not logged in" prompt |
-| | "Find a Race" opens the schedule |
-| | "Reject all" closes the cookie banner |
-| | "Accept all" closes the cookie banner |
-| | Footer "Privacy Policy" link opens the privacy policy |
-| | Footer "Terms" link opens the terms and conditions |
-| | Header "News" link opens the news page |
-| | Footer "News" link opens the news page |
-| | Footer "Tutorials & Guides" link opens the user guides (**fails, expected page not yet confirmed**) |
-| | News page still loads after a refresh (**fails, known bug**) |
-| | News page loads when opened from its address (**fails, known bug**) |
+| Spec | ID | Scenario |
+| --- | --- | --- |
+| `racecontrol.gg.spec.ts` | RC-001 | Home page tagline uses the Heebo font |
+| | RC-002 | Schedule page shows a "Not logged in" prompt |
+| | RC-003 | "Find a Race" opens the schedule |
+| | RC-004 | "Reject all" closes the cookie banner |
+| | RC-005 | "Accept all" closes the cookie banner |
+| | RC-006 | Footer "Privacy Policy" link opens the privacy policy |
+| | RC-007 | Footer "Terms" link opens the terms and conditions |
+| | RC-008 | Header "News" link opens the news page |
+| | RC-009 | Footer "News" link opens the news page |
+| | RC-010 | Footer "Tutorials & Guides" link opens the user guides (**fails, expected page not yet confirmed**) |
+| | RC-011 | News page still loads after a refresh (**fails, known bug**) |
+| | RC-012 | News page loads when opened from its address (**fails, known bug**) |
 
 Tests run across Chromium, Firefox and WebKit. Locators use Playwright's role-based queries (`getByRole('checkbox')`) with web-first assertions (`toBeChecked`), so they auto-wait and don't rely on CSS selectors.
 
