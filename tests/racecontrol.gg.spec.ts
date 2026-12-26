@@ -86,7 +86,9 @@ test.describe('News links on desktop', () => {
         await expect(page).toHaveURL(/news/);
     })
 
-    
+// This is an automated test for a possible bug  that I found whilst manually checking the footer links.
+//  Currently The Tutorial & Guides footer link navigates to News. 
+// Expected URL to be updated when I find out the actual planned url rather than an educated guess.     
 test('Footer Tutorial and Guides Link navigates to the correct page', async ({page}) => {
         await page.goto('https://racecontrol.gg')
 
