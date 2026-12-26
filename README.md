@@ -29,6 +29,7 @@ All the RaceControl tests run signed out.
 | | Footer "Terms" link opens the terms and conditions |
 | | Header "News" link opens the news page |
 | | Footer "News" link opens the news page |
+| | Footer "Tutorials & Guides" link opens the user guides (**fails, expected page not yet confirmed**) |
 | | News page still loads after a refresh (**fails, known bug**) |
 | | News page loads when opened from its address (**fails, known bug**) |
 
@@ -50,9 +51,13 @@ CB-007 checks that a ticked box doesn't stay ticked when the page is loaded agai
 
 ### Why the build is red
 
-The News page returns **403 Forbidden** when it is refreshed or opened from its address, although clicking to it inside the site works. The two tests above expect status 200, so they fail in Chromium, Firefox and WebKit until this is fixed. In the GitHub Actions run of 26 December 2026 the result was 48 passed and 6 failed, and all 6 were these two tests.
+The News page returns **403 Forbidden** when it is refreshed or opened from its address, although clicking to it inside the site works. The two News tests marked "known bug" expect status 200, so they fail in Chromium, Firefox and WebKit until this is fixed.
 
 My other News tests only checked the URL after a click, so they passed despite the bug.
+
+The "Tutorials & Guides" test also fails: the link opens the News page. The test expects the User Guides page on the support site, which is my assumption and still needs confirming, so I am not calling it a bug yet.
+
+In a local run on 26 December 2026 the result was 48 passed and 9 failed: these three tests in each of the three browsers.
 
 **Still to improve:** the cookie tests only prove the banner closes, not which cookies get set.
 
