@@ -17,7 +17,7 @@ test('Sign in Prompt Shows', async ({page}) => {
 })
 
 test('Find a Race Goes to Schedule', async ({ page}) => {
-    await page.goto('https://racecontrol.gg/');
+    await page.goto('https://racecontrol.gg/', {waitUntil: 'domcontentloaded'});
     
     await page.getByRole('link', { name: 'Find a Race'}).click();
 
@@ -85,4 +85,28 @@ test.describe('News links on desktop', () => {
 
         await expect(page).toHaveURL(/news/);
     })
+
+    //This test checks what happens when the user reloads the news page. 
+test('User Presses F5 and refreshes the news page', async ({page}) =>{
+    await page.goto('https://racecontrol.gg');
+
+    await page.getByRole('navigation', {name: 'Main Navigation'})
+            .getByRole('link', {name: 'News'})
+            .click();
+    
+    await expect(page).toHaveTitle('News | RaceControl');
+
+    const response = await page.reload();
+
+    expect(response?.status()).toBe(200);
+
+})
+    });
+
+// This test checks that the news page loads when you go straight to the address
+test('News Page loads when opened from its address', async ({page}) =>{
+    const response = await page.goto('https://racecontrol.gg/news');
+
+    expect(response?.status()).toBe(200);
 });
+
