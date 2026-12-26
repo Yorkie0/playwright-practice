@@ -86,6 +86,15 @@ test.describe('News links on desktop', () => {
         await expect(page).toHaveURL(/news/);
     })
 
+    
+test('Footer Tutorial and Guides Link navigates to the correct page', async ({page}) => {
+        await page.goto('https://racecontrol.gg')
+
+        await page.getByRole('link', {name:'Tutorials & Guides'}).click();
+
+        await expect(page).toHaveURL(/User-Guides/); 
+    })
+
     //This test checks what happens when the user reloads the news page. 
 test('User Presses F5 and refreshes the news page', async ({page}) =>{
     await page.goto('https://racecontrol.gg');
@@ -101,7 +110,7 @@ test('User Presses F5 and refreshes the news page', async ({page}) =>{
     expect(response?.status()).toBe(200);
 
 })
-    });
+});
 
 // This test checks that the news page loads when you go straight to the address
 test('News Page loads when opened from its address', async ({page}) =>{
